@@ -1,0 +1,35 @@
+
+<p style="color: green"><%= notice %></p>
+
+<%= render @section %>
+
+<% if @section.students.any? %>
+  <h3>List of Students:</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Department</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @section.students.order(:name).each do |student| %>
+        <tr>
+          <td><%= link_to student.name, student_path(student) %></td>
+          <td><%= student.department.name %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No students are assigned to this section yet.</p>
+<% end %>
+
+<div>
+  <%= link_to "Edit this section", edit_section_path(@section) %> |
+  <%= link_to "Back to sections", sections_path %>
+
+  <%= button_to "Destroy this section", @section, method: :delete %>
+</div>

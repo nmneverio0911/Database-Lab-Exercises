@@ -1,6 +1,33 @@
+
 <p style="color: green"><%= notice %></p>
 
 <%= render @student %>
+
+<% if @student.sections.any? %>
+  <h3>List of Sections:</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Room</th>
+        <th>Timeslot</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @student.sections.order(:name).each do |section| %>
+        <tr>
+          <td><%= link_to section.name, section_path(section) %></td>
+          <td><%= section.room %></td>
+          <td><%= section.timeslot %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>This student is not assigned to any sections yet.</p>
+<% end %>
 
 <div>
   <%= link_to "Edit this student", edit_student_path(@student) %> |
