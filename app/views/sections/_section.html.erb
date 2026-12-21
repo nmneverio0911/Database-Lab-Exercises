@@ -1,6 +1,16 @@
 <div id="<%= dom_id section %>">
   <div>
-    <strong>Name:</strong>
+    <strong>Subject:</strong>
+    <%= section.subject&.name || "Not assigned" %>
+  </div>
+
+  <div>
+    <strong>Teacher:</strong>
+    <%= section.subject&.teacher&.name || "Not assigned" %>
+  </div>
+
+  <div>
+    <strong>Section:</strong>
     <%= section.name %>
   </div>
 
@@ -13,5 +23,4 @@
     <strong>Timeslot:</strong>
     <%= section.timeslot %>
   </div>
-
 </div>

@@ -1,4 +1,3 @@
-
 <p style="color: green"><%= notice %></p>
 
 <%= render @section %>
@@ -10,7 +9,8 @@
     <thead>
       <tr>
         <th>Name</th>
-        <th>Department</th>
+        <th>Year Level</th>
+        <th>Program</th>
       </tr>
     </thead>
 
@@ -18,7 +18,8 @@
       <% @section.students.order(:name).each do |student| %>
         <tr>
           <td><%= link_to student.name, student_path(student) %></td>
-          <td><%= student.department.name %></td>
+          <td><%= student.year_level %></td>
+          <td><%= student.program %></td>
         </tr>
       <% end %>
     </tbody>
