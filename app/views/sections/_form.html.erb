@@ -27,6 +27,15 @@
   </div>
 
   <div>
+    <%= form.label :subject_id, "Subject", style: "display: block" %>
+    <%= form.collection_select :subject_id,
+                               Subject.order(:name),
+                               :id,
+                               :name,
+                               { prompt: "Select a subject" } %>
+  </div>
+
+  <div>
     <%= form.submit %>
   </div>
 <% end %>
