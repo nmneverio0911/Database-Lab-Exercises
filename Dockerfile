@@ -3,7 +3,7 @@ FROM ruby:4.0.10-bookworm
 RUN apt-get update -qq && \
     apt-get install -y \
     build-essential \
-    default-libmysqlclient-dev \cd ~/projects/DepartmentStudentApplication
+    default-libmysqlclient-dev \
     default-mysql-client \
     pkg-config \
     nodejs \
